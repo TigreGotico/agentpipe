@@ -1,7 +1,5 @@
 # agentpipe
 
-[![PyPI version](https://img.shields.io/pypi/v/agentpipe?color=blue)](https://pypi.org/project/agentpipe/)
-[![Python versions](https://img.shields.io/pypi/pyversions/agentpipe)](https://pypi.org/project/agentpipe/)
 [![License](https://img.shields.io/github/license/TigreGotico/agentpipe)](LICENSE)
 [![CI](https://github.com/TigreGotico/agentpipe/actions/workflows/build-tests.yml/badge.svg?branch=dev)](https://github.com/TigreGotico/agentpipe/actions)
 [![DeepWiki](https://deepwiki.com/badge/TigreGotico/agentpipe)](https://deepwiki.com/repo/TigreGotico/agentpipe)
@@ -45,8 +43,14 @@ interface, so a script can mix and match them.
 
 ## Quick Start
 
+Install from a clone. Do not install `agentpipe` from PyPI: that is another project.
+
 ```bash
-pip install agentpipe
+git clone https://github.com/TigreGotico/agentpipe
+cd agentpipe
+uv venv
+source .venv/bin/activate
+uv pip install .
 ```
 
 Pick any provider you have installed:
@@ -174,9 +178,11 @@ CI/CD, calls from other agents, or multi-process deployments.
 The server includes an OpenAI-compatible `/v1/chat/completions` endpoint,
 so any OpenAI client (Cursor, Continue.dev, and others) can point at it.
 
+Run these commands in the clone, in the environment from [Quick Start](#quick-start):
+
 ```bash
-pip install agentpipe fastapi uvicorn sse-starlette
-python -m agentpipe.server
+uv pip install . fastapi uvicorn sse-starlette
+uvicorn agentpipe.server:app
 ```
 
 ```bash

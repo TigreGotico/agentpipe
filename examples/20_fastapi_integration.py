@@ -2,8 +2,8 @@
 HTTP Server — run multiple agents behind HTTP with persistent sessions.
 
 Usage:
-    pip install agentpipe fastapi uvicorn sse-starlette
-    python -m agentpipe.server
+    uv pip install . fastapi uvicorn sse-starlette    # in a clone of the repository
+    uvicorn agentpipe.server:app
 
 Then:
     # OpenAI-compatible — use with any OpenAI SDK/client
@@ -23,6 +23,6 @@ See agentpipe/server.py for the full implementation.
 """
 
 # This is a usage reference — the server runs as:
-#   python -m agentpipe.server
+#   uvicorn agentpipe.server:app
 # Or via Docker:
 #   docker compose up

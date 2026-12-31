@@ -103,8 +103,14 @@ Write a temp Python script, run it, use the output.
 
 ### 1. Install agentpipe
 
+Install from a clone. Do not install `agentpipe` from PyPI: that is another project.
+
 ```bash
-pip install agentpipe
+git clone https://github.com/TigreGotico/agentpipe
+cd agentpipe
+uv venv
+source .venv/bin/activate
+uv pip install .
 ```
 
 You also need at least one provider CLI installed locally (see README).
@@ -204,8 +210,11 @@ The FastAPI server includes an OpenAI-compatible `/v1/chat/completions` endpoint
 so **any tool that speaks the OpenAI API** (Cursor, Continue.dev, any
 OpenAI SDK) can be pointed at agentpipe for free/delegated inference.
 
+Run these commands in the clone, in the environment from [Install agentpipe](#1-install-agentpipe):
+
 ```bash
-python -m agentpipe.server
+uv pip install . fastapi uvicorn sse-starlette
+uvicorn agentpipe.server:app
 ```
 
 Point your tool to `http://localhost:8000/v1/chat/completions` and use
