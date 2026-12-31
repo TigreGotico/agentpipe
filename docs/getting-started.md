@@ -2,14 +2,20 @@
 
 ## Installation
 
+Install from a clone. Do not install `agentpipe` from PyPI: that is another project.
+
 ```bash
-uv add agentpipe
+git clone https://github.com/TigreGotico/agentpipe
+cd agentpipe
+uv venv
+source .venv/bin/activate
+uv pip install .
 ```
 
-Or with pip:
+To use agentpipe in another uv project, run `uv add` with the path of the clone in that project:
 
 ```bash
-pip install agentpipe
+uv add ../agentpipe
 ```
 
 agentpipe has no Python runtime dependencies. It uses only `asyncio`, `dataclasses`, `json`, `re`, and `subprocess` from the standard library.
@@ -144,9 +150,11 @@ result = await cascade("Quick question", profile="free-only")
 
 Run agents behind HTTP with an OpenAI-compatible endpoint:
 
+Run these commands in the clone, in the environment from [Installation](#installation):
+
 ```bash
-pip install agentpipe fastapi uvicorn sse-starlette
-python -m agentpipe.server
+uv pip install . fastapi uvicorn sse-starlette
+uvicorn agentpipe.server:app
 ```
 
 ```bash

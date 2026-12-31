@@ -4,8 +4,14 @@ Async Python wrapper for coding-agent CLIs (Aider, Claude Code, Gemini, Kilo Cod
 
 ## Quick start
 
+Install from a clone. Do not install `agentpipe` from PyPI: that is another project.
+
 ```bash
-uv add agentpipe
+git clone https://github.com/TigreGotico/agentpipe
+cd agentpipe
+uv venv
+source .venv/bin/activate
+uv pip install .
 ```
 
 Provider CLIs must be installed and authenticated separately (see README).

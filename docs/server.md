@@ -6,9 +6,11 @@ can be pointed at this server.
 
 ## Quick Start
 
+Run these commands in a clone of the repository, in the environment from [Installation](getting-started.md#installation):
+
 ```bash
-pip install agentpipe fastapi uvicorn sse-starlette
-python -m agentpipe.server
+uv pip install . fastapi uvicorn sse-starlette
+uvicorn agentpipe.server:app
 ```
 
 The server starts on `http://localhost:8000`.
